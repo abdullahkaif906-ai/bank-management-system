@@ -53,10 +53,10 @@ Exit <br/>
 
 ## 📂 Project Structure
 
-bank-management-system/
+bank-management-system/  <br/>
 │
-├── BankManagement.py # Main program file
-└── README.md # Project documentation
+├── BankManagement.py # Main program file <br/>
+└── README.md # Project documentation <br/>
 
 
 ## 📖 How It Works
