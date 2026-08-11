@@ -6,7 +6,7 @@ accounts = {}  # dictionary to store all accounts
 def newAccount():
     acc_no = input("Enter account number: ")
     if acc_no in accounts:
-        print("❌ Account already exists!")
+        print(" Account already exists!")
         return
     name = input("Enter customer name: ")
     print("Account Types:\n1. Saving\n2. Current\n3. Deposit")
@@ -14,7 +14,7 @@ def newAccount():
     try:
         initial_balance = float(input("Enter initial balance: "))
     except ValueError:
-        print("❌ Invalid balance input!")
+        print(" Invalid balance input!")
         return
     
     accounts[acc_no] = {
@@ -22,68 +22,68 @@ def newAccount():
         "type": acc_type,
         "balance": initial_balance
     }
-    print("✅ Account created successfully!")
+    print(" Account created successfully!")
 
 # Deposit money
 def depositMoney():
     acc_no = input("Enter account number: ")
     if acc_no not in accounts:
-        print("❌ Account not found!")
+        print(" Account not found!")
         return
     try:
         deposit_amount = float(input("Enter deposit amount: "))
         accounts[acc_no]["balance"] += deposit_amount
-        print("✅ Deposit successful! New Balance:", accounts[acc_no]["balance"])
+        print(" Deposit successful! New Balance:", accounts[acc_no]["balance"])
     except ValueError:
-        print("❌ Invalid amount!")
+        print(" Invalid amount!")
 
 # Withdraw money
 def withdraw():
     acc_no = input("Enter account number: ")
     if acc_no not in accounts:
-        print("❌ Account not found!")
+        print(" Account not found!")
         return
     try:
         withdraw_amount = float(input("Enter withdrawal amount: "))
         if withdraw_amount > accounts[acc_no]["balance"]:
-            print("❌ Insufficient balance!")
+            print(" Insufficient balance!")
         else:
             accounts[acc_no]["balance"] -= withdraw_amount
-            print("✅ Withdrawal successful! New Balance:", accounts[acc_no]["balance"])
+            print(" Withdrawal successful! New Balance:", accounts[acc_no]["balance"])
     except ValueError:
-        print("❌ Invalid amount!")
+        print(" Invalid amount!")
 
 # Transfer money
 def transfer_money():
     from_acc = input("Enter sender account number: ")
     to_acc = input("Enter receiver account number: ")
     if from_acc not in accounts or to_acc not in accounts:
-        print("❌ One or both accounts not found!")
+        print(" One or both accounts not found!")
         return
     try:
         amount = float(input("Enter transfer amount: "))
         if amount > accounts[from_acc]["balance"]:
-            print("❌ Insufficient balance in sender account!")
+            print(" Insufficient balance in sender account!")
         else:
             accounts[from_acc]["balance"] -= amount
             accounts[to_acc]["balance"] += amount
-            print("✅ Transfer successful!")
+            print(" Transfer successful!")
     except ValueError:
-        print("❌ Invalid amount!")
+        print(" Invalid amount!")
 
 # Check balance
 def check_balance():
     acc_no = input("Enter account number: ")
     if acc_no in accounts:
         acc = accounts[acc_no]
-        print(f"👤 Name: {acc['name']}\n🔢 Account No: {acc_no}\n💰 Balance: {acc['balance']}")
+        print(f" Name: {acc['name']}\n Account No: {acc_no}\n Balance: {acc['balance']}")
     else:
-        print("❌ Account not found!")
+        print(" Account not found!")
 
 # View all accounts
 def view_all_accounts():
     if not accounts:
-        print("📂 No accounts found!")
+        print(" No accounts found!")
         return
     print("========== ALL ACCOUNTS ==========")
     for acc_no, acc in accounts.items():
@@ -94,9 +94,9 @@ def delete_account():
     acc_no = input("Enter account number to delete: ")
     if acc_no in accounts:
         del accounts[acc_no]
-        print("✅ Account deleted successfully!")
+        print(" Account deleted successfully!")
     else:
-        print("❌ Account not found!")
+        print(" Account not found!")
 
 # Main menu loop
 def main():
@@ -128,10 +128,10 @@ def main():
         elif choice == "7":
             delete_account()
         elif choice == "8":
-            print("👋 Exiting... Thank you!")
+            print(" Exiting... Thank you!")
             break
         else:
-            print("❌ Invalid choice! Please try again.")
+            print(" Invalid choice! Please try again.")
 
 # Run program
 main()
