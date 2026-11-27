@@ -5,6 +5,9 @@ A simple menu-driven Bank Management System built in Python, supporting account 
 
 - **Course:** CS101 — Information and Communication Technology
 - **Project Title:** Bank Management System using Python
+- **Members:**
+  1. Abdullah Kaif
+  2. Faria Umeed Shah
   
 ## ✨ Features
 
